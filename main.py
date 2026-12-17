@@ -108,6 +108,26 @@ def 분석하고_출력하기(남김, 설정):
     else:
         print("전체 평균: 분석할 행이 없습니다")
 
+def 과목_검색(남김):
+    과목 = input("검색할 과목: ").strip()
+    결과 = 묶기(남김)
+
+    if 과목 in 결과:
+        print(과목, 결과[과목])
+    else:
+        print("해당 과목이 없습니다.")
+
+def 결과_저장(남김):
+    결과 = 묶기(남김)
+
+    with open("결과.csv", "w", encoding="utf-8-sig", newline="") as f:
+        쓰기 = csv.writer(f)
+        쓰기.writerow(["과목", "합계", "건수", "최댓값"])
+
+        for 과목, 값 in 결과.items():
+            쓰기.writerow([과목, *값])
+
+    print("결과.csv 저장 완료")
 
 def main():
     설정 = config.설정()
@@ -124,6 +144,9 @@ def main():
 
     분석하고_출력하기(남김, 설정)
 
-    
+    결과_저장(남김)
+    과목_검색(남김)
+
+
 if __name__ == "__main__":
     main()
