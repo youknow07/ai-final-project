@@ -10,6 +10,8 @@
 """
 import csv
 
+import sys
+
 import config
 
 
@@ -144,9 +146,11 @@ def main():
 
     분석하고_출력하기(남김, 설정)
 
-    결과_저장(남김)
-    과목_검색(남김)
+    if "--save" in sys.argv:
+        결과_저장(남김)
 
+    if "--search" in sys.argv:
+        과목_검색(남김)
 
 if __name__ == "__main__":
     main()
